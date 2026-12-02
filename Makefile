@@ -3,8 +3,8 @@
 CXX      ?= g++
 CXXFLAGS ?= -O3 -Wall -std=c++14
 TARGET   := v2x_roadside
-SRC      := src_cpp/main.cpp src_cpp/fmcomms_driver.cpp src_cpp/dsp_math.cpp \
-	        src_cpp/signal_processor.cpp src_cpp/localization.cpp
+SRC      := src/main.cpp src/fmcomms_driver.cpp src/dsp_math.cpp \
+	        src/signal_processor.cpp src/localization.cpp
 
 .PHONY: all run clean
 

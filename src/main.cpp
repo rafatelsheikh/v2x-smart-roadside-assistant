@@ -22,7 +22,7 @@ void onSigint(int) { g_stop = 1; }
 
 struct Options {
     std::string uri;                    // "" = local libiio on the ZedBoard, or ip:x.x.x.x
-    long long fc = 6000000000LL;        // center frequency Hz
+    long long fc = 5500000000LL;        // center frequency Hz
     long long fs = 2400000LL;           // sample rate Hz
     long long bw = 0;                   // RF bandwidth Hz (0 = same as fs)
     double gain = 40.0;                 // SDR RX gain dB (manual mode)

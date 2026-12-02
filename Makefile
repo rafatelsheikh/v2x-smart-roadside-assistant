@@ -14,7 +14,7 @@ all:
 	@echo "Built $(TARGET)"
 
 run: all
-	./$(TARGET)
+	sudo ./$(TARGET)
 
 clean:
 	rm -f $(TARGET)

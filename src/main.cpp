@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstring>
 #include <ctime>
+#include <fstream>
 #include <string>
 #include <thread>
 
@@ -123,6 +124,11 @@ int main(int argc, char** argv) {
     v2x::SignalProcessor sigproc(o.fs, o.buffer, applied_gain, o.pcb_gain, o.fs_ref_dbm);  // Task 3
     v2x::VehicleTracker tracker;                                                            // Task 4
 
+    std::ofstream database_log("database.log", std::ios::app);
+    if (!database_log) {
+        std::fprintf(stderr, "WARNING: could not open database.log for appending\n");
+    }
+
     std::printf("V2X Roadside Assistant | fc=%.3f MHz fs=%.2f MS/s N=%d gain=%.0f dB\n",
                 o.fc / 1e6, o.fs / 1e6, o.buffer, applied_gain);
     std::fflush(stdout);
@@ -149,6 +155,17 @@ int main(int argc, char** argv) {
                                 m.frequency_hz / 1e6, m.power_dbm, t.distance_m);
                     if (o.verbose) std::printf("  (idx=%d, %.1f dBFS)", peak.peak_index, peak.peak_magnitude);
                     std::printf("\n");
+                    if (database_log) {
+                        database_log << timestamp().c_str()
+                                     << " | scan=" << scan
+                                     << " | vehicle_id=" << t.vehicle_id
+                                     << " | frequency_hz=" << m.frequency_hz
+                                     << " | frequency_mhz=" << m.frequency_hz / 1e6
+                                     << " | received_power_dbm=" << m.power_dbm
+                                     << " | distance_m=" << t.distance_m
+                                     << '\n';
+                        database_log.flush();
+                    }
                 }
             }
         }

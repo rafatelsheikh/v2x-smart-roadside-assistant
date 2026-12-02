@@ -200,11 +200,13 @@ private:
     bool digital_loopback_ = false;
 };
 
-// Flush stale DMA buffers after a frequency/gain change, then capture a fresh peak
+// Flush all queued Linux libiio kernel DMA buffers (default queue depth = 4)
+// after a TX frequency/power change so we never read stale samples from the previous step.
 PeakData settledCapture(v2x::FMCOMMSDriver& driver) {
     std::this_thread::sleep_for(std::chrono::milliseconds(80));
-    driver.captureAndProcess(); // flush 1
-    driver.captureAndProcess(); // flush 2
+    for (int i = 0; i < 6; ++i) {
+        driver.captureAndProcess();
+    }
     return driver.captureAndProcess();
 }
 
